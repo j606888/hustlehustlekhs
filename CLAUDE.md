@@ -81,7 +81,10 @@ but it has been reduced to a single venue and single dance style.
   only for a card's own CTA when a filled trial CTA sits beside it (schedule/enroll cards).
 - UI primitives: shadcn/ui (`src/components/ui/`) backed by Radix UI
 - Icons: SVGs in `public/icons/`, lucide-react for inline icons
-- Analytics: `@vercel/analytics` injected in root layout
+- Analytics: `@vercel/analytics` injected in root layout; Microsoft Clarity (`src/components/Clarity.tsx`);
+  Meta Pixel (`src/components/MetaPixel.tsx`, Production only). Clicks on enrollment-form links
+  (forms.gle / Google Forms / sd-event) send a `Lead` event and IG DM links send `Contact`, via one
+  document-level listener in `MetaPixelEvents.tsx` — new enroll buttons need no extra code.
 - Missing images point at `/placeholder.svg` rather than a broken path
 
 All `page.tsx` files are Server Components (important for crawlability); only leaf interactive
