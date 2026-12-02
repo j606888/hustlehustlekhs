@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Montserrat, Noto_Sans_TC } from "next/font/google";
 import { Analytics } from '@vercel/analytics/next';
 import Clarity from '@/components/Clarity';
+import MetaPixel from '@/components/MetaPixel';
 import JsonLd from '@/components/JsonLd';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_NAME_SERP, SITE_URL } from '@/constants/site';
 import { organizationJsonLd } from '@/lib/jsonLd';
@@ -78,6 +79,7 @@ export default function RootLayout({
         {children}
         <Analytics />
         <Clarity />
+        <MetaPixel />
       </body>
     </html>
   );
