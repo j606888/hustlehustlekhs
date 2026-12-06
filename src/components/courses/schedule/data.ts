@@ -66,15 +66,24 @@ export function isPast(label: string, year: number, now: Date): boolean {
   return date < today;
 }
 
+/**
+ * label 只有月/日，年份從 MONTHS 裡同一個月份那一筆取（課表跨年時 12 月是 2026、1 月是 2027）。
+ * MONTHS 裡找不到那個月就退回 MONTH.year。MONTHS 不要同時放兩個不同年份的同一個月。
+ */
+export function getLabelYear(label: string): number {
+  const month = Number(label.split('/')[0]);
+  return MONTHS.find((m) => m.month === month)?.year ?? MONTH.year;
+}
+
 // 場次是否已結束由「真實日期」決定，不寫死。
-// label 只有月/日，年份一律取 MONTH.year（目前課表不跨年）。
 export function getSessionStatus(
   date: SessionDate,
   now: Date = new Date()
 ): SessionStatus {
   if (date.upcoming) return 'upcoming';
-  if (!toDate(date.label, MONTH.year)) return 'active';
-  return isPast(date.label, MONTH.year, now) ? 'done' : 'active';
+  const year = getLabelYear(date.label);
+  if (!toDate(date.label, year)) return 'active';
+  return isPast(date.label, year, now) ? 'done' : 'active';
 }
 
 export interface Track {
@@ -308,11 +317,25 @@ export const MONTHS: MonthConfig[] = [
     month: 1,
     titleEn: 'JANUARY',
     titleZh: '一月',
-    // TODO: 一月的常態課日期還沒排，排好後把 Hustle / Zouk 的日子加進 highlights，
-    //       並拿掉 footnote 裡「確認後更新」那句。
+    // 一月（業主 2026/12/6 確認）：1/8 Zouk 體驗課＋Party、1/14 Hustle 體驗課＋Party，
+    // 常態課 Hustle 1/21、1/28，Zouk 1/22、1/29。1/1、1/7、1/15 停課，所以不 highlight。
     // 1/23–24 Olga & Fernando 台南 Zouk Weekender：用 trackC（墨青綠）跟常態課的藍、粉分開，
     // 點下去到「活動」分頁看完整資訊（EVENTS 的 id 要跟這裡的錨點一致）。
     highlights: {
+      8: {
+        theme: 'trackB',
+        label: '體驗課\n+Party',
+        trackId: 'zouk-fri',
+        emphasis: true,
+      },
+      14: {
+        theme: 'trackA',
+        label: '體驗課\n+Party',
+        trackId: 'hustle-thu',
+        emphasis: true,
+      },
+      21: { theme: 'trackA', label: 'Hustle', trackId: 'hustle-thu' },
+      22: { theme: 'trackB', label: 'Zouk', trackId: 'zouk-fri' },
       23: {
         theme: 'trackC',
         label: 'Zouk\nWorkshop',
@@ -325,12 +348,14 @@ export const MONTHS: MonthConfig[] = [
         href: '/courses?tab=events#zouk-atoms-tainan-0123',
         emphasis: true,
       },
+      28: { theme: 'trackA', label: 'Hustle', trackId: 'hustle-thu' },
+      29: { theme: 'trackB', label: 'Zouk', trackId: 'zouk-fri' },
     },
     legend: [
       ...TIME_AND_PLACE,
       { theme: 'trackC', title: 'Workshop', desc: '1/23–24・台南 Zouk Weekender' },
     ],
-    footnote: '★ 一月常態課日期確認後更新・實際場次以 Instagram 公告為準',
+    footnote: FOOTNOTE,
   },
 ];
 
@@ -359,9 +384,8 @@ export const TRACKS: Track[] = [
     dayZh: '週四',
     slots: [
       { time: '19:30–20:30', title: 'Hustle 中階班' },
-      // 新手班 12/3 才開，11 月週四只有中階班。開課後把 note 刪掉。
       // 新手班頁的資料在 src/data/beginners.ts，時間要跟這裡一致。
-      { time: '20:30–21:30', title: 'Hustle 新手班', note: '12/3 開課' },
+      { time: '20:30–21:30', title: 'Hustle 新手班' },
       // 課後練習報名頁不列（見 TrackEnrollCard 的 classSlots）。全站統一叫「課後練習」，不寫 Practica，也不加舞種名。
       { time: '21:30–22:00', title: '課後練習' },
     ],
@@ -405,6 +429,17 @@ export const TRACKS: Track[] = [
         ],
       },
       { label: '12/31', off: true, note: '停課' },
+      { label: '1/7', off: true, note: '停課' },
+      {
+        label: '1/14',
+        note: '體驗＋Party',
+        slots: [
+          { time: '19:30–20:30', title: 'Hustle 體驗課' },
+          { time: '20:30–22:00', title: 'Party' },
+        ],
+      },
+      { label: '1/21' },
+      { label: '1/28' },
     ],
     venueSlug: 'zhirenzhan',
     pricePlanId: 'hustle-card',
@@ -432,8 +467,7 @@ export const TRACKS: Track[] = [
     sessionLabelEn: 'FRIDAY',
     dayZh: '週五',
     slots: [
-      // 11 月沒有 Zouk 正式課，新手班 12/4 開。開課後把 note 刪掉。
-      { time: '19:30–20:30', title: 'Zouk 新手班', note: '12/4 開課' },
+      { time: '19:30–20:30', title: 'Zouk 新手班' },
       { time: '20:45–21:45', title: 'Zouk 進階班' },
       { time: '22:00–23:00', title: '課後練習' },
     ],
@@ -471,6 +505,18 @@ export const TRACKS: Track[] = [
       },
       { label: '12/18', off: true, note: '停課' },
       { label: '12/25' },
+      { label: '1/1', off: true, note: '停課' },
+      {
+        label: '1/8',
+        note: '體驗＋Party',
+        slots: [
+          { time: '19:30–20:30', title: 'Zouk 體驗課' },
+          { time: '20:30–23:00', title: 'Party' },
+        ],
+      },
+      { label: '1/15', off: true, note: '停課' },
+      { label: '1/22' },
+      { label: '1/29' },
     ],
     venueSlug: 'social-hub',
     pricePlanId: 'zouk-card',
@@ -512,7 +558,7 @@ export interface EnrollEvent {
   danceStyle: string; // 'Brazilian Zouk'，JSON-LD 用
   title: string;
   note?: string; // 卡片第二行的說明
-  /** 預設取 MONTH.year；活動跨到下一年時要明寫。 */
+  /** 預設取 MONTHS 裡同月份那一筆的年份；那個月不在 MONTHS 裡時要明寫。 */
   year?: number;
   dateLabel: string; // '9/18'
   endDateLabel?: string; // '9/28'，多天活動才填
@@ -730,6 +776,7 @@ function trialFor(track: Track, date: SessionDate): EnrollEvent {
     danceStyle: track.danceStyle,
     title: track.trial.title,
     note: track.trial.note,
+    year: getLabelYear(date.label),
     dateLabel: date.label,
     weekdayEn: WEEKDAY_EN_SHORT[track.sessionLabelEn] ?? track.sessionLabelEn.slice(0, 3),
     startTime: track.trial.startTime,
@@ -806,7 +853,7 @@ const WEEKDAY_ZH = ['日', '一', '二', '三', '四', '五', '六'];
 
 /** '12/3' → '12/3（四）'。報名頁的「下一堂」用。 */
 export function formatSessionDate(date: SessionDate): string {
-  const d = toDate(date.label, MONTH.year);
+  const d = toDate(date.label, getLabelYear(date.label));
   return d ? `${date.label}（${WEEKDAY_ZH[d.getDay()]}）` : date.label;
 }
 
@@ -825,9 +872,9 @@ export function getTrackOutlook(
   };
 }
 
-/** 活動的年份：沒寫就用目前月份的年份。 */
+/** 活動的年份：沒寫就看 MONTHS 裡那個月份是哪一年。 */
 export function getEventYear(event: EnrollEvent): number {
-  return event.year ?? MONTH.year;
+  return event.year ?? getLabelYear(event.dateLabel);
 }
 
 /**
