@@ -76,9 +76,9 @@ export default function TrackEnrollCard({
               {formatSessionDate(outlook.next)}
             </strong>
             {outlook.next.note && `・${outlook.next.note}`}
-            {outlook.nextOff && (
+            {outlook.offs.length > 0 && (
               <span className="ml-2 font-semibold text-warning-fg">
-                {outlook.nextOff.label} 停課
+                {outlook.offs.map((d) => d.label).join('、')} 停課
               </span>
             )}
           </p>

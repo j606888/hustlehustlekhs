@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import BeginnerPath, { BEGINNER_STEP_HASH, type BeginnerStepKey } from '@/components/BeginnerPath';
 import EventCard from '@/components/enroll/EventCard';
+import TrialSignupSteps from '@/components/enroll/TrialSignupSteps';
 import { LINKS } from '@/constants/links';
 import {
   TRACKS,
@@ -88,6 +89,7 @@ export default function BeginnerSwitcher({ level1Panel }: Props) {
         {/* 價格上方 STEP 1 卡已經寫了；開始時間寫在每張卡的說明裡。
             卡片內容跟報名頁的體驗課卡一模一樣（同一個 EventCard、同樣的 hide 設定）。 */}
         <p className="-mt-1 text-sm text-ink-600">零基礎、不用舞伴，只來一次也可以，課後接 Party。</p>
+        {trials.length > 0 && <TrialSignupSteps />}
         {trials.length > 0 ? (
           trials.map((event) => (
             <EventCard

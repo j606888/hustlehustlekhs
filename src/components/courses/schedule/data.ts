@@ -858,17 +858,31 @@ export function formatSessionDate(date: SessionDate): string {
 }
 
 /**
+ * 從某一天（含）開始的常態課日期：不含停課、體驗課、Lambada 等特別場次。
+ * 新手班用它數「這一期的第幾堂是哪天」，課表改了會自動跟著變。
+ */
+export function getRegularDates(track: Track, fromLabel: string): SessionDate[] {
+  const start = track.dates.findIndex((d) => d.label === fromLabel);
+  if (start < 0) return [];
+  return track.dates.slice(start).filter((d) => !d.off && !d.upcoming && !d.note);
+}
+
+/**
  * 老手報名課卡時最想知道的兩件事：下一堂是哪天、接下來有沒有停課。
+ * 體驗課不能用課卡上，所以不算「下一堂」。
+ * offs 是下一堂之前的停課日；中間沒停課就給再來最近的一次。
  * now 由呼叫端給（掛載後才算），理由同 getUpcomingEvents。
  */
 export function getTrackOutlook(
   track: Track,
   now: Date
-): { next: SessionDate | null; nextOff: SessionDate | null } {
+): { next: SessionDate | null; offs: SessionDate[] } {
   const ahead = track.dates.filter((d) => getSessionStatus(d, now) !== 'done');
+  const nextIndex = ahead.findIndex((d) => !d.off && !d.upcoming && !isTrialDate(d));
+  const before = ahead.slice(0, Math.max(nextIndex, 0)).filter((d) => d.off);
   return {
-    next: ahead.find((d) => !d.off && !d.upcoming) ?? null,
-    nextOff: ahead.find((d) => d.off) ?? null,
+    next: ahead[nextIndex] ?? null,
+    offs: before.length > 0 ? before : ahead.filter((d) => d.off).slice(0, 1),
   };
 }
 
@@ -974,7 +988,7 @@ export const PRICE_PLANS: PricePlan[] = [
         ],
       },
     ],
-    // TODO: 補上課卡的使用規則（有效期限、可否插班、能不能跟別人共用）。
+    note: '課卡沒有使用期限。',
   },
   {
     id: 'zouk-card',
@@ -995,6 +1009,6 @@ export const PRICE_PLANS: PricePlan[] = [
         ],
       },
     ],
-    // TODO: 補上課卡的使用規則（有效期限、可否插班、能不能跟別人共用）。
+    note: '課卡沒有使用期限。',
   },
 ];

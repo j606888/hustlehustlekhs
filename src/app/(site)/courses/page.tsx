@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: '/courses' },
   openGraph: {
-    title: '課表選課・高雄 Hustle / Zouk 雙人舞課程 | Hustlehustlekhs',
+    title: '課表選課・高雄 Hustle / Zouk 雙人舞課程 | HustleHustle KHS',
     description: DESCRIPTION,
     url: '/courses',
   },

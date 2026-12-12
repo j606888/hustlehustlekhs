@@ -8,7 +8,7 @@ export const SITE_URL = 'https://www.hustlehustlekhs.com';
 
 // 品牌名的正式寫法。venues.ts 的據點名稱、logo.svg、Footer 版權都用這個寫法，
 // 三者必須一致（Google 的本地搜尋看的是一致的 NAP）。
-// IG 帳號的寫法 Hustlehustlekhs 放在下面的 SITE_NAME_FULL / alternateName。
+// IG 帳號的寫法 Hustlehustlekhs 只留在 jsonLd.ts 的 alternateName，給 Google 對應用，畫面上不出現。
 export const SITE_NAME = 'HustleHustle KHS';
 
 /**
@@ -17,14 +17,14 @@ export const SITE_NAME = 'HustleHustle KHS';
  * （中文 title 約 30 全形字就會被截斷）。
  */
 export const SITE_NAME_FULL =
-  'Hustlehustlekhs 高雄舞蹈教室｜Hustle・Brazilian Zouk 雙人舞';
+  'HustleHustle KHS 高雄舞蹈教室｜Hustle・Brazilian Zouk 雙人舞';
 
 /**
  * Google 搜尋結果最上方那行「網站名稱」，由首頁的 WebSite 結構化資料提供
  * （沒有的話 Google 只會顯示網域）。跟 SITE_NAME 分開：SITE_NAME 是 NAP 用的品牌名，
  * 這裡是給搜尋結果看的、帶城市與類別的名稱。og:site_name 也用這個，讓訊號一致。
  */
-export const SITE_NAME_SERP = 'Hustlehustlekhs 高雄雙人舞蹈教室';
+export const SITE_NAME_SERP = 'HustleHustle KHS 高雄雙人舞蹈教室';
 
 /**
  * 全站預設描述（root layout 用），也是 Organization 結構化資料的 description。

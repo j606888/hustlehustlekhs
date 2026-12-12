@@ -15,7 +15,7 @@ const DANCES = [
     id: 'hustle',
     name: 'Hustle',
     prefix: undefined,
-    when: '週四 19:30',
+    when: '新手班 週四 20:30',
     fit: '當音響放起流行歌與 Disco，腳步就自然跟著旋律輕快踩踏。適合想在下班後輕鬆流汗、享受明快節奏與歡樂互動的你。',
     // 原檔 素材/網站照片精選/DSC09802.JPG，輸出成 2000px 寬
     photo: '/images/styles/hustle-laugh.jpg',
@@ -32,7 +32,7 @@ const DANCES = [
     id: 'zouk',
     name: 'Zouk',
     prefix: 'Brazilian',
-    when: '週五 19:30',
+    when: '新手班 週五 19:30',
     fit: '在 R&B 的慢節奏中放慢呼吸，感受雙人牽引的浪漫流動。不需要言語對話，適合想卸下整天疲憊、重新感受肢體連結的你。',
     // 換照片時請用新檔名：同檔名換圖，瀏覽器和圖片快取可能還在給舊圖（之前就卡過一次灰底）
     // 原檔 素材/網站照片精選/DSC09528.JPG，輸出成 2000px 寬
