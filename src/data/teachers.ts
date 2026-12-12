@@ -62,7 +62,7 @@ export const TEACHERS: Teacher[] = [
     courses: ['Hustle', 'Brazilian Zouk'],
     description: [
       '擁有20多年的舞蹈經歷，從民俗舞蹈、爵士舞、街舞一路探索至社交舞，涉獵多元舞蹈風格，並專精於 Hustle 與 Brazilian Zouk。',
-      '2020年與又嘉共同於高雄創立 Hustlehustlekhs，累積多年舞蹈教學經驗。教學風格輕鬆且注重理解，擅長將複雜動作拆解成清楚易懂的步驟，並透過明確的動作指引，幫助學員掌握身體運用與舞蹈邏輯，讓學習舞蹈不只輕鬆，更能真正跳得自在。',
+      '2020年與又嘉共同於高雄創立 HustleHustle KHS，累積多年舞蹈教學經驗。教學風格輕鬆且注重理解，擅長將複雜動作拆解成清楚易懂的步驟，並透過明確的動作指引，幫助學員掌握身體運用與舞蹈邏輯，讓學習舞蹈不只輕鬆，更能真正跳得自在。',
     ],
     videos: FOUNDER_DEMOS,
     sortOrder: 0,
@@ -79,7 +79,7 @@ export const TEACHERS: Teacher[] = [
     courses: ['Hustle', 'Brazilian Zouk'],
     description: [
       '大約10年的舞蹈經歷，從大學學習街舞開始，到畢業後接觸社交舞大約7年，專精於 Hustle 與 Brazilian Zouk。',
-      '2020年與暘暘共同於高雄創立 Hustlehustlekhs，教學風格清晰簡單，擅長將雙人舞遊戲化，並透過明確的規則與概念，幫助學員掌握不同舞蹈的身體運用方式，有效避免受傷的同時，讓學習舞蹈的過程輕鬆升級，更能跳得好玩並自在。',
+      '2020年與暘暘共同於高雄創立 HustleHustle KHS，教學風格清晰簡單，擅長將雙人舞遊戲化，並透過明確的規則與概念，幫助學員掌握不同舞蹈的身體運用方式，有效避免受傷的同時，讓學習舞蹈的過程輕鬆升級，更能跳得好玩並自在。',
     ],
     videos: FOUNDER_DEMOS,
     instagramReel: 'https://www.instagram.com/reel/DWtqbxlEwG9/embed',

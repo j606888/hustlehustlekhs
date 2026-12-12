@@ -1,11 +1,21 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, CalendarDays, Clock, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { getVenue } from '@/data/venues';
-import { THEMES, TRACKS } from '@/components/courses/schedule/data';
-import type { BeginnerClass } from '@/data/beginners';
+import {
+  THEMES,
+  TRACKS,
+  formatSessionDate,
+  getLabelYear,
+  getRegularDates,
+  isPast,
+} from '@/components/courses/schedule/data';
+import { JOIN_BEFORE_CLASS, TERM_CLASSES, type BeginnerClass } from '@/data/beginners';
 
 // 新手班卡片：上面是海報，下面是開課日／時間／地點／價格，最下面一顆購買課卡。
 // 配色規則同報名頁：白底，舞種色只在 chip，CTA 用品牌色。
@@ -14,6 +24,16 @@ export default function BeginnerClassCard({ item }: { item: BeginnerClass }) {
   const theme = THEMES[item.theme];
   const venue = getVenue(item.venueSlug);
   const track = TRACKS.find((t) => t.id === item.trackId);
+
+  // 頁面是靜態產生的，今天幾號要等掛載後才知道（理由同 EnrollBoard）；掛載前先當作還能加入。
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => setNow(new Date()), []);
+
+  const dates = track ? getRegularDates(track, item.startDateLabel) : [];
+  const deadline = dates[JOIN_BEFORE_CLASS - 1];
+  const closed =
+    !!now && !!deadline && isPast(deadline.label, getLabelYear(deadline.label), now);
+  const next = now ? dates.find((d) => !isPast(d.label, getLabelYear(d.label), now)) : undefined;
 
   return (
     <article
@@ -54,13 +74,14 @@ export default function BeginnerClassCard({ item }: { item: BeginnerClass }) {
             <CalendarDays aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
             <span>
               <strong className="font-semibold text-heading">{item.startDateLabel}</strong>{' '}
-              開始
+              開班・一期 {TERM_CLASSES} 堂
+              {next && !closed && <>，下一堂 {formatSessionDate(next)}</>}
             </span>
           </li>
           <li className="flex items-start gap-2">
             <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
             <span>
-              每{item.weekdayZh} <span className="tabular-nums">{item.time}</span>
+              {item.weekdayZh} <span className="tabular-nums">{item.time}</span>
             </span>
           </li>
           <li className="flex items-start gap-2">
@@ -75,7 +96,24 @@ export default function BeginnerClassCard({ item }: { item: BeginnerClass }) {
           {/* 課卡價格不在卡片上重複：/beginners 上方的 STEP 2 卡已經寫了 */}
         </ul>
 
-        {track?.enrollUrl && (
+        {deadline && (
+          <p className="rounded-lg bg-brand-light px-4 py-3 text-sm leading-relaxed text-ink-800">
+            {closed ? (
+              <>這一期已截止加入，下一期預計 {item.nextTermLabel}開班。想先開始跳，歡迎來體驗課。</>
+            ) : (
+              <>
+                已經開班也能加入：第 {JOIN_BEFORE_CLASS} 堂（{deadline.label}）之前都可以直接報名。
+              </>
+            )}
+          </p>
+        )}
+
+        {closed && (
+          <Button asChild size="lg" className="mt-auto h-12 w-full">
+            <a href="#trial">看近期體驗課</a>
+          </Button>
+        )}
+        {!closed && track?.enrollUrl && (
           <div className="mt-auto flex flex-col items-center gap-2">
             {/* 課卡單堂就能買，不用一次買整期 —— 新手最常卡在「要先付一大筆嗎」 */}
             <p className="w-full text-sm text-ink-600">單堂就能開始，不用一次買整期。</p>

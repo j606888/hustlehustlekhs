@@ -14,6 +14,7 @@ import {
 } from '@/components/courses/schedule/data';
 import EventCard from './EventCard';
 import TrackEnrollCard from './TrackEnrollCard';
+import TrialSignupSteps from './TrialSignupSteps';
 
 // 這個元件是 'use client' 唯一的理由：頁面是預先產生的靜態 HTML，build 當下的
 // 日期會過期，所以掛載後才用瀏覽器當下時間把辦完的場次藏起來（跟 TrackCard
@@ -67,6 +68,7 @@ export default function EnrollBoard() {
             </a>
             的課卡，從新手班開始。
           </p>
+          {trials.length > 0 && <TrialSignupSteps />}
           {trials.length > 0 ? (
             trials.map((event) => (
               <EventCard
@@ -94,7 +96,7 @@ export default function EnrollBoard() {
         </Section>
 
         {/* 2. 常態課程：永遠顯示 */}
-        <Section id="regular" title="常態課程" hint="新手班・中階／進階班，課卡制・隨時可插班">
+        <Section id="regular" title="常態課程" hint="新手班・中階／進階班，課卡制・沒有使用期限">
           {/* 兩條線課卡價格相同時只在這裡寫一次；不同就各卡自己顯示 */}
           {samePrice && (
             <p className="-mt-1 text-sm font-semibold text-ink-800">
@@ -118,7 +120,7 @@ export default function EnrollBoard() {
         <div className="flex items-start gap-2.5 rounded-lg border border-ink-100 bg-ink-50 px-4 py-4">
           <MessageCircle className="mt-0.5 size-5 flex-shrink-0 text-brand" />
           <p className="text-sm leading-relaxed text-ink-600">
-            表單送出後會收到 Google 表單的回覆信。
+            表單送出後會收到 Google 表單的回覆信；體驗課還要完成繳費並私訊 IG，收到我們回覆才算報名成功。
             有任何問題（要不要帶舞伴、穿什麼鞋、課卡怎麼算）先看{' '}
             <Link
               href={LINKS.FAQ}

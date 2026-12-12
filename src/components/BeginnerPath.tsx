@@ -52,7 +52,7 @@ const STEPS: {
     step: 'STEP 2',
     title: '零基礎新手班',
     price: `課卡 ${cardPrices}`,
-    points: ['每週固定一堂，從基本步一步步往上教'],
+    points: ['一期 6 堂，從基本步一步步往上教'],
     href: `${LINKS.BEGINNERS}#${BEGINNER_STEP_HASH.level1}`,
     cta: '看新手班',
   },
@@ -74,7 +74,7 @@ export default function BeginnerPath({ selectable }: Props) {
           <SectionHeading
             eyebrow="完全沒跳過舞？"
             title="兩步驟開始跳舞"
-            subtitle="先來一次體驗課，喜歡再上每週的新手班"
+            subtitle="先來一次體驗課，喜歡再加入新手班"
             className="mb-8"
           />
         )}

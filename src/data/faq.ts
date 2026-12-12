@@ -1,4 +1,7 @@
 import { LINKS } from '@/constants/links';
+import { TRACKS } from '@/components/courses/schedule/data';
+
+const trialPrice = TRACKS[0]?.trial.priceNote ?? '';
 
 // 常見問題的單一資料來源。顯示在首頁最下方，同時產生 FAQPage 結構化資料。
 //
@@ -38,7 +41,7 @@ export const FAQS: Faq[] = [
     id: 'office-workers',
     question: '上班族只是下班想動一動適合嗎？',
     answer:
-      '非常適合！課程都在平日晚上 19:30 開始（週四 Hustle、週五 Zouk），下班直接來就好。很多學員也是從「想動一動」開始，結果一跳就停不下來。',
+      '非常適合！課程都在平日晚上：Hustle 新手班週四 20:30、Zouk 新手班週五 19:30，體驗課都是 19:30 開始，下班直接來就好。很多學員也是從「想動一動」開始，結果一跳就停不下來。',
     sortOrder: 3,
     published: true,
     defaultOpen: true,
@@ -47,7 +50,7 @@ export const FAQS: Faq[] = [
     // 價格要跟 schedule/data.ts 的 priceSummary、PRICE_PLANS 一致，改價時兩邊一起改。
     id: 'course-fee',
     question: '課程費用怎麼算？',
-    answer: `常態課是課卡制：**單堂 $450、4 堂 $1700、8 堂 $3200**。體驗課的價格依場次而定。完整方案請看[課程費用](${LINKS.PRICING})。`,
+    answer: `常態課是課卡制：**單堂 $450、4 堂 $1700、8 堂 $3200**，課卡沒有使用期限。體驗課是**${trialPrice}**，早鳥價到活動前一天為止。完整方案請看[課程費用](${LINKS.PRICING})。`,
     sortOrder: 4,
     published: true,
     defaultOpen: true,
@@ -56,7 +59,7 @@ export const FAQS: Faq[] = [
     // 說法要跟 src/components/BeginnerPath.tsx 一致（業主確認：先體驗課、再新手班）
     id: 'trial-vs-beginner',
     question: '體驗課和新手班差在哪？',
-    answer: `**體驗課**是只來一次的入門課，課後接 Party，適合想先感受看看的人。**零基礎新手班**是每週固定上的課，從基本步一步步往上教，上完一期課基本上都能完整即興跳完一首歌。想先瞭解的話建議先[報名體驗課](${LINKS.TRIAL_SIGNUP})，或是參加單堂[新手班](${LINKS.BEGINNERS}#level1)課程，喜歡再買多堂優惠的課卡。`,
+    answer: `**體驗課**是只來一次的入門課，課後接 Party，適合想先感受看看的人。**零基礎新手班**一期 6 堂，從基本步一步步往上教，第 3 堂之前都可以加入，上完一期基本上都能完整即興跳完一首歌。想先瞭解的話建議先[報名體驗課](${LINKS.TRIAL_SIGNUP})，或是參加單堂[新手班](${LINKS.BEGINNERS}#level1)課程，喜歡再買多堂優惠的課卡。`,
     sortOrder: 4.5,
     published: true,
     defaultOpen: true,
@@ -98,7 +101,7 @@ export const FAQS: Faq[] = [
     id: 'how-to-join',
     question: '要怎麼報名？',
     answer:
-      `到[課程報名](${LINKS.ENROLL})頁面，選你想上的課、填表單就完成報名；第一次來建議從[體驗課](${LINKS.TRIAL_SIGNUP})開始。因為場地大小有限，每堂課都有名額限制，建議先報名預約。體驗課、常態課卡與客座 Workshop 的報名連結都在那一頁；不確定該選哪一種，也可以直接 [Instagram 私訊我們](${LINKS.INSTAGRAM_DM})。`,
+      `到[課程報名](${LINKS.ENROLL})頁面，第一次來建議從[體驗課](${LINKS.TRIAL_SIGNUP})開始：填表單、完成繳費，再私訊我們的 IG，收到回覆就報名成功。因為場地大小有限，每堂課都有名額限制，建議先報名預約。體驗課、常態課卡與客座 Workshop 的報名連結都在那一頁；不確定該選哪一種，也可以直接 [Instagram 私訊我們](${LINKS.INSTAGRAM_DM})。`,
     sortOrder: 9,
     published: true,
   },

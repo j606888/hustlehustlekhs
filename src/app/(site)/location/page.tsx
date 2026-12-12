@@ -57,7 +57,7 @@ export default function LocationPage() {
                 <li>穿好活動的衣服與鞋子</li>
                 <li>會流汗，可以準備毛巾或替換衣物</li>
                 <li>社交舞與舞伴距離較近，請保持衣物與口腔清新</li>
-                <li>Social Hub 教室不提供飲用水，且需穿室內鞋</li>
+                <li>Social Hub 教室不提供飲用水，請自備；進教室要換室內鞋或穿襪子</li>
               </ul>
             ),
           },

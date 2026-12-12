@@ -22,7 +22,7 @@ const HOME_DESCRIPTION =
 // 高雄社交舞 / 高雄雙人舞 / 舞蹈教室 / Hustle / Zouk / 品牌名。
 // 「社交舞」與「雙人舞」Google 不會當成同義詞，兩個都要出現在 title 才搜得到。
 // og:title 用同一句，避免分享卡片與搜尋結果顯示不同標題。
-const HOME_TITLE = '高雄社交舞・雙人舞教室｜Hustle・Zouk｜Hustlehustlekhs';
+const HOME_TITLE = '高雄社交舞・雙人舞教室｜Hustle・Zouk｜HustleHustle KHS';
 
 export const metadata: Metadata = {
   // 用 absolute 避開 layout 的 "%s | HustleHustle KHS" template，否則品牌名會出現兩次

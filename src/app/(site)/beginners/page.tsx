@@ -13,14 +13,14 @@ import { breadcrumbJsonLd } from '@/lib/jsonLd';
 // 也適合直接貼在 IG 限動／廣告。資料在 src/data/beginners.ts。
 
 const DESCRIPTION =
-  '高雄 Hustle 與 Brazilian Zouk 零基礎新手班（Level 1）：Hustle 12/3 起每週四在左營職人棧、Zouk 12/4 起每週五在三民 Social Hub。沒經驗、沒舞伴都可以，線上購買課卡即可上課。';
+  '高雄 Hustle 與 Brazilian Zouk 零基礎新手班（Level 1）：一期 6 堂，Hustle 週四 20:30 在左營職人棧、Zouk 週五 19:30 在三民 Social Hub。沒經驗、沒舞伴都可以，線上購買課卡即可上課。';
 
 export const metadata: Metadata = {
   title: '零基礎新手班・高雄 Hustle / Zouk Level 1',
   description: DESCRIPTION,
   alternates: { canonical: '/beginners' },
   openGraph: {
-    title: '零基礎新手班・高雄 Hustle / Zouk Level 1 | Hustlehustlekhs',
+    title: '零基礎新手班・高雄 Hustle / Zouk Level 1 | HustleHustle KHS',
     description: DESCRIPTION,
     url: '/beginners',
   },
@@ -41,7 +41,7 @@ export default function BeginnersPage() {
           size="lg"
           eyebrow="新手入門"
           title="體驗課與零基礎新手班"
-          subtitle="沒跳過舞、沒有舞伴都可以。先來一次體驗課，喜歡再上每週的新手班。"
+          subtitle="沒跳過舞、沒有舞伴都可以。先來一次體驗課，喜歡再加入新手班。"
         />
       </div>
 
