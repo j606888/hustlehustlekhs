@@ -1,12 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import IGIcon from '@/components/icons/IGIcon';
 import MonthOverview from './MonthOverview';
 import {
   CALENDAR_LEGEND,
   SHOW_MONTH_EVENT,
   THEMES,
+  isMonthOver,
   isPast,
   type MonthConfig,
   type ShowMonthDetail,
@@ -37,7 +38,7 @@ function pickDay(config: MonthConfig, now: Date | null): Selected | null {
  * 捲動距離的量測沿用 src/components/home/Testimonials.tsx，
  * 但這裡刻意不做自動輪播 —— 課表要停在使用者正在看的那個月。
  */
-export default function MonthCarousel({ months }: { months: MonthConfig[] }) {
+export default function MonthCarousel({ months: allMonths }: { months: MonthConfig[] }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<number | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -45,6 +46,15 @@ export default function MonthCarousel({ months }: { months: MonthConfig[] }) {
   const [now, setNow] = useState<Date | null>(null);
   const [selected, setSelected] = useState<Selected | null>(null);
   useEffect(() => setNow(new Date()), []);
+
+  // 上完的月份自動藏起來：那個月最後一堂課當天的 24:00 一過，月份分頁和月曆就不再出現（業主 2026/12/15）。
+  // 預渲染的 HTML 照樣列出全部月份（build 當下的日期會過期，理由同下面「預設停在今天所在的月」），
+  // 掛載後才用瀏覽器的日期濾掉。全部都上完的話（下個月還沒排進 MONTHS），留最後一個月，不讓頁面空掉。
+  const months = useMemo(() => {
+    if (!now) return allMonths;
+    const upcoming = allMonths.filter((m) => !isMonthOver(m, now));
+    return upcoming.length > 0 ? upcoming : allMonths.slice(-1);
+  }, [allMonths, now]);
 
   // 換到另一個月時，如果目前點選的日子不在這個月，就自動選這個月接下來的第一堂
   useEffect(() => {
@@ -99,15 +109,19 @@ export default function MonthCarousel({ months }: { months: MonthConfig[] }) {
   // 預設停在「今天所在的那個月」。
   // 預渲染的 HTML 一律從第一個月開始（build 當下的日期會過期，不能寫進 HTML，
   // 跟 TrackCard 用 useEffect 重算「已結束」場次是同一個理由），
-  // 掛載後才用瀏覽器當下日期跳過去；找不到當月就維持第一個月。
+  // 掛載後才用瀏覽器當下日期跳過去；找不到當月（例如當月的課已上完、被藏起來）就停在第一個月。
+  // 月份清單會在掛載後變短（上完的月份被濾掉），所以每次清單變了都要重新對齊，
+  // 就算目標是第 0 個也要捲回去，不然會停在舊清單的位置、對到錯的月份。
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
-    const now = new Date();
-    const index = months.findIndex(
-      (m) => m.year === now.getFullYear() && m.month === now.getMonth() + 1
+    const today = new Date();
+    const index = Math.max(
+      months.findIndex(
+        (m) => m.year === today.getFullYear() && m.month === today.getMonth() + 1
+      ),
+      0
     );
-    if (index <= 0) return;
     scroller.scrollTo({ left: index * getStep(), behavior: 'instant' });
     setActiveIndex(index);
   }, [months]);

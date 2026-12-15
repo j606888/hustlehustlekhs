@@ -205,28 +205,29 @@ body {
      三組要彼此分得出來，跟品牌主色是兩件事。
      色調是低彩度的大地色：A 陶土粉（Hustle）、B 灰藍（Zouk）、C 墨青綠（Event／Workshop，業主 2026/11/20 從赭黃改成這個）。
      以前是高飽和的珊瑚／亮藍／金黃，加上萊姆綠與淺紫的裝飾色塊，跟全站暖米白＋玫瑰的
-     語言差最多。改色時保持「白字壓 strong ≥ 4.5:1」，其他組合不要比現在更淡。
+     語言差最多。改色時保持「白字壓 cell ≥ 4.5:1、壓 strong ≥ 7:1」（2026/12/12 月曆白字看不清而加深），
+     strong 壓 soft 也要 ≥ 4.5:1（月曆過去的日子用這組），其他組合不要比現在更淡。
      page＝卡片底、accent-text＝重點文字、accent＝圓章/active chip、
-     cell＝月曆方塊、strong＝深一階（白字要過 4.5:1）、blob＝裝飾色塊、soft＝淺底圓點 */
+     cell＝月曆方塊（白字過 4.5:1）、strong＝深一階（白字過 7:1）、blob＝裝飾色塊、soft＝淺底圓點 */
   --track-a-page: #f3e6dc;
   --track-a-accent-text: #c0705f;
   --track-a-accent: #c47766;
-  --track-a-cell: #cc8676;
-  --track-a-strong: #9a5444;
+  --track-a-cell: #ab614f;
+  --track-a-strong: #7a4b40;
   --track-a-blob: #d9c6bd;
   --track-a-soft: #f7e9e3;
   --track-b-page: #dfe5eb;
   --track-b-accent-text: #56718e;
   --track-b-accent: #6a85a2;
-  --track-b-cell: #6a85a2;
-  --track-b-strong: #4a6480;
+  --track-b-cell: #5c7794;
+  --track-b-strong: #425972;
   --track-b-blob: #c5cba8;
   --track-b-soft: #e9eef3;
   --track-c-page: #dfe9e6;
   --track-c-accent-text: #4f7d77;
   --track-c-accent: #5f8b85;
-  --track-c-cell: #5f8b85;
-  --track-c-strong: #3e6b66;
+  --track-c-cell: #557c77;
+  --track-c-strong: #375e5a;
   --track-c-blob: #bcd3cd;
   --track-c-soft: #e9f1ef;
 

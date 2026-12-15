@@ -74,7 +74,7 @@ export default function BeginnerPath({ selectable }: Props) {
           <SectionHeading
             eyebrow="完全沒跳過舞？"
             title="兩步驟開始跳舞"
-            subtitle="先來一次體驗課，喜歡再加入新手班"
+            subtitle="會走路就會跳，沒有舞伴一個人來也沒問題"
             className="mb-8"
           />
         )}

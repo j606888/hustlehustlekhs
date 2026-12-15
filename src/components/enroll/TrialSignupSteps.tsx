@@ -18,7 +18,7 @@ export default function TrialSignupSteps() {
         </a>
         ，收到我們回覆就報名成功。
       </p>
-      <p>早鳥價到活動前一天為止。</p>
+      <p>早鳥價到活動前一天 23:59 為止。</p>
     </div>
   );
 }

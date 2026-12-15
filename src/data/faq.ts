@@ -50,7 +50,7 @@ export const FAQS: Faq[] = [
     // 價格要跟 schedule/data.ts 的 priceSummary、PRICE_PLANS 一致，改價時兩邊一起改。
     id: 'course-fee',
     question: '課程費用怎麼算？',
-    answer: `常態課是課卡制：**單堂 $450、4 堂 $1700、8 堂 $3200**，課卡沒有使用期限。體驗課是**${trialPrice}**，早鳥價到活動前一天為止。完整方案請看[課程費用](${LINKS.PRICING})。`,
+    answer: `常態課是課卡制：**單堂 $450、4 堂 $1700、8 堂 $3200**，課卡沒有使用期限。體驗課是**${trialPrice}**，早鳥價到活動前一天 23:59 為止。完整方案請看[課程費用](${LINKS.PRICING})。`,
     sortOrder: 4,
     published: true,
     defaultOpen: true,

@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import IGIcon from '@/components/icons/IGIcon';
+import { Button } from '@/components/ui/button';
+import { LINKS } from '@/constants/links';
 import JsonLd from '@/components/JsonLd';
 import { getPublishedTeacherSlugs, getTeacherBySlug } from '@/data/teachers';
 import { breadcrumbJsonLd, teacherJsonLd } from '@/lib/jsonLd';
@@ -161,6 +163,22 @@ export default async function TeacherPage({ params }: { params: Promise<{ slug: 
           ))}
         </div>
       </div>
+      {/* 看完老師跳舞想上課的人，不用再捲回頁首或去頁尾找入口。
+          兩位老師都教兩種舞，所以統一連到體驗課清單，不分老師。 */}
+      <section className='flex w-full flex-col items-center gap-3 rounded-lg bg-section px-4 py-8 text-center'>
+        <h2 className='text-xl font-bold text-ink-900 md:text-2xl'>想上{teacher.name}的課？</h2>
+        <p className='max-w-md text-sm text-ink-600 md:text-base'>
+          零基礎、沒有舞伴都可以，從一堂體驗課開始。
+        </p>
+        <div className='mt-2 flex flex-wrap items-center justify-center gap-4'>
+          <Button asChild size='lg'>
+            <Link href={LINKS.TRIAL_SIGNUP}>報名體驗課</Link>
+          </Button>
+          <Button asChild variant='link'>
+            <Link href='/courses?tab=schedule'>看課表</Link>
+          </Button>
+        </div>
+      </section>
     </div>
   );
 }

@@ -142,6 +142,7 @@ export interface ThemeStyle {
   dotSoft: string; // 課表卡場次：常態課圓點（淺底＋主色框）
   dotStrong: string; // 課表卡場次：特別場次圓點（深底白字，要過 4.5:1 對比）
   monthText: string; // 深一階的文字色（過 4.5:1）：課表卡月份標籤、文字連結
+  pastCell: string; // 月曆上已經過去的日子：淺底＋深字（以前是整格調透明，白字會看不清）
 }
 
 // 實際色值在 src/app/globals.css 的 --track-a-* / --track-b-* / --track-c-*，
@@ -161,6 +162,7 @@ export const THEMES: Record<ThemeKey, ThemeStyle> = {
     dotSoft: 'bg-track-a-soft border-track-a-accent',
     dotStrong: 'bg-track-a-strong',
     monthText: 'text-track-a-strong',
+    pastCell: 'bg-track-a-soft text-track-a-strong',
   },
   trackB: {
     pageFrom: 'bg-track-b-page',
@@ -175,6 +177,7 @@ export const THEMES: Record<ThemeKey, ThemeStyle> = {
     dotSoft: 'bg-track-b-soft border-track-b-accent',
     dotStrong: 'bg-track-b-strong',
     monthText: 'text-track-b-strong',
+    pastCell: 'bg-track-b-soft text-track-b-strong',
   },
   trackC: {
     pageFrom: 'bg-track-c-page',
@@ -189,6 +192,7 @@ export const THEMES: Record<ThemeKey, ThemeStyle> = {
     dotSoft: 'bg-track-c-soft border-track-c-accent',
     dotStrong: 'bg-track-c-strong',
     monthText: 'text-track-c-strong',
+    pastCell: 'bg-track-c-soft text-track-c-strong',
   },
 };
 
@@ -356,8 +360,25 @@ export const MONTHS: MonthConfig[] = [
       { theme: 'trackC', title: 'Workshop', desc: '1/23–24・台南 Zouk Weekender' },
     ],
     footnote: FOOTNOTE,
+    poster: {
+      // 原檔 素材/一月課表.jpg（1080×1440），轉成 webp
+      src: '/images/schedule/2027-01.webp',
+      alt: '1 月課表海報：週四 Hustle 職人棧 1/7 停課，1/14 體驗課＋練習，1/21、1/28 中階課＋初階課＋練習；週五 Zouk Social Hub 1/1、1/15 停課，1/8 體驗課＋練習，1/22、1/29 初階課＋中階課＋練習；1/23–24 台南 Zouk Atoms Workshop＋Party',
+      width: 1080,
+      height: 1440,
+    },
   },
 ];
+
+/**
+ * 這個月的課是不是都上完了：月曆上最後一個有顏色的日子過了午夜（隔天 0:00）就算結束。
+ * 課表頁用它把上完的月份自動藏起來（業主 2026/12/15）。整個月都沒有課的話，看月底。
+ */
+export function isMonthOver(config: MonthConfig, now: Date): boolean {
+  const days = Object.keys(config.highlights).map(Number);
+  const lastDay = days.length > 0 ? Math.max(...days) : new Date(config.year, config.month, 0).getDate();
+  return isPast(`${config.month}/${lastDay}`, config.year, now);
+}
 
 /**
  * 課表卡的場次圓點點下去 → 月曆切到那個月並捲回月曆。
