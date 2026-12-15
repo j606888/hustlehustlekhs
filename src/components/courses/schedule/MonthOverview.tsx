@@ -98,13 +98,12 @@ export default function MonthOverview({ config, selectedDay, onSelectDay, now }:
                     'border-[3px] border-current bg-background',
                     selectedText
                   )
-                : // 還沒過期的日子：淡陰影讓方塊浮起來，跟選中時的「攤平」成對比，
-                  // 看起來就是「可以按」。過期的日子在下一行拿掉陰影，變成平的。
-                  cn(
-                    'text-white shadow-sm hover:scale-[1.04]',
-                    cellColor
-                  ),
-              past && !selected && 'opacity-35 shadow-none'
+                : past
+                  ? // 過期的日子：淺底深字、沒有陰影，看起來是平的、不能報名，但字照樣讀得清楚。
+                    // （以前是整格 opacity-35，白字壓在淡色上幾乎看不見。）
+                    theme.pastCell
+                  : // 還沒過期的日子：淡陰影讓方塊浮起來，跟選中時的「攤平」成對比，看起來就是「可以按」。
+                    cn('text-white shadow-sm hover:scale-[1.04]', cellColor)
             );
             // 手機上看不到標籤文字，用 aria-label 讓讀屏軟體還是念得出那天是什麼課
             const ariaLabel = `${month}/${day} ${hl.label.replace(/\n/g, ' ')}`;
